@@ -43,10 +43,10 @@ public class Controller1 {
 		c1Previous.SetValue("No Action");
 		pn.PlaceList.add(c1Previous);
 
-		DataTransfer m12 = new DataTransfer();
-		m12.SetName("m12");
-		m12.Value = new TransferOperation("localhost", "1081", "m12");
-		pn.PlaceList.add(m12);
+		DataTransfer m13 = new DataTransfer();
+		m13.SetName("m13");
+		m13.Value = new TransferOperation("localhost", "1082", "m13");
+		pn.PlaceList.add(m13);
 
 		DataString po = new DataString();
 		po.SetName("po");
@@ -98,7 +98,7 @@ public class Controller1 {
 		grdT0.Activations.add(new Activation(t0, "Decrease", TransitionOperation.Move, "c1"));
 		grdT0.Activations.add(new Activation(t0, "Decrease", TransitionOperation.Move, "c1Previous"));
 		grdT0.Activations.add(new Activation(t0, "hr1", TransitionOperation.Move, "hr1"));
-	
+
 		t0.GuardMappingList.add(grdT0);
 
 		// -------Sub guard 2---------
@@ -119,7 +119,7 @@ public class Controller1 {
 		grdT02.Activations.add(new Activation(t0, "Increase", TransitionOperation.Move, "c1"));
 		grdT02.Activations.add(new Activation(t0, "Increase", TransitionOperation.Move, "c1Previous"));
 		grdT02.Activations.add(new Activation(t0, "hr1", TransitionOperation.Move, "hr1"));
-		
+
 		t0.GuardMappingList.add(grdT02);
 		// -------Sub guard 3---------
 		Condition T0Ct11 = new Condition(t0, "h1", TransitionCondition.NotNull);
@@ -139,9 +139,9 @@ public class Controller1 {
 		grdT03.Activations.add(new Activation(t0, "No Action", TransitionOperation.Move, "c1"));
 		grdT03.Activations.add(new Activation(t0, "No Action", TransitionOperation.Move, "c1Previous"));
 		grdT03.Activations.add(new Activation(t0, "hr1", TransitionOperation.Move, "hr1"));
-		
+
 		t0.GuardMappingList.add(grdT03);
-		
+
 		t0.Delay = 0;
 		pn.Transitions.add(t0);
 
@@ -154,12 +154,12 @@ public class Controller1 {
 
 		GuardMapping grdT1 = new GuardMapping();
 		grdT1.condition = T1Ct1;
-		
+
 		grdT1.Activations.add(new Activation(t1, "c1", TransitionOperation.Move, "po"));
-		grdT1.Activations.add(new Activation(t1, "c1", TransitionOperation.SendOverNetwork, "m12"));
+		grdT1.Activations.add(new Activation(t1, "c1", TransitionOperation.SendOverNetwork, "m13"));
 
 		t1.GuardMappingList.add(grdT1);
-		
+
 		t1.Delay = 0;
 		pn.Transitions.add(t1);
 
@@ -175,7 +175,7 @@ public class Controller1 {
 		grdT2.Activations.add(new Activation(t2, "po", TransitionOperation.Move, "po1"));
 
 		t2.GuardMappingList.add(grdT2);
-		
+
 		t2.Delay = 1;
 		pn.Transitions.add(t2);
 
